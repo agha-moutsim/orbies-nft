@@ -1,0 +1,6 @@
+{
+  "name": "Orbis.Nft Landing Page",
+  "description": "NFT landing page with a dark space theme, liquid glass UI, and video backgrounds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
