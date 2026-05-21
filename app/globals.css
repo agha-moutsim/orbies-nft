@@ -2,9 +2,13 @@
 
 @theme {
   --color-cream: #EFF4FF;
-  --color-neon: #6FFF00;
+  --color-neon: var(--color-neon);
   --font-grotesk: var(--font-grotesk), "Impact", "Arial Black", sans-serif;
   --font-condiment: var(--font-condiment), cursive;
+}
+
+:root {
+  --color-neon: #6FFF00;
 }
 
 .liquid-glass {
@@ -31,4 +35,116 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 30s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 30s linear infinite;
+}
+
+@media (pointer: fine) {
+  html, body {
+    cursor: none;
+  }
+  a, button, [role="button"], select, input, textarea, .cursor-pointer {
+    cursor: none !important;
+  }
+}
+
+/* Custom Interactive HUD Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #010828;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(111, 255, 0, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-neon);
+}
+
+/* HUD Rendering View Modes */
+.hud-wireframe * {
+  background-image: none !important;
+  background-color: transparent !important;
+  color: var(--color-neon) !important;
+  border-color: var(--color-neon) !important;
+  text-shadow: 0 0 3px var(--color-neon);
+}
+.hud-wireframe video, 
+.hud-wireframe img {
+  opacity: 0.15 !important;
+  mix-blend-mode: color-dodge !important;
+  filter: grayscale(1) brightness(1.5) contrast(2) !important;
+}
+.hud-wireframe .liquid-glass {
+  border: 1px solid var(--color-neon) !important;
+  box-shadow: 0 0 12px rgba(111, 255, 0, 0.2) !important;
+}
+.hud-wireframe .liquid-glass::before {
+  display: none !important;
+}
+
+.hud-thermal video,
+.hud-thermal img {
+  filter: hue-rotate(185deg) saturate(3.5) contrast(1.4) invert(0.05) !important;
+}
+.hud-thermal .liquid-glass {
+  border: 1px solid #f59e0b !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.15) !important;
+}
+.hud-thermal * {
+  color: #eff4ff !important;
+}
+
+/* Preloader animation helper classes */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out forwards;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D scrolling momentum skew */
+.scroll-container {
+  will-change: transform;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
