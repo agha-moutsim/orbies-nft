@@ -475,6 +475,7 @@ const NFTCard = ({ url, score, name, category, rarity, price }: NFTCardProps) =>
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
           className="absolute inset-0 w-full h-full object-cover rounded-[24px]"
         />
@@ -1206,6 +1207,7 @@ const ArtifactAnatomy = () => {
                   autoPlay
                   loop
                   muted
+                  defaultMuted
                   playsInline
                   className="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-80 group-hover:opacity-100 group-hover:mix-blend-normal transition-all duration-1000"
                 />
@@ -1318,6 +1320,7 @@ export default function Home() {
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
           className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-80"
         />
@@ -1509,6 +1512,7 @@ export default function Home() {
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
           className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-80"
         />
@@ -1638,6 +1642,7 @@ export default function Home() {
           autoPlay
           loop
           muted
+          defaultMuted
           playsInline
           className="absolute inset-0 w-full h-full object-cover opacity-80 z-0"
         />
